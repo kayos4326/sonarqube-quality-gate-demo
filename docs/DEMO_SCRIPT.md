@@ -40,7 +40,7 @@ git checkout feature/discount-codes
 git diff main --stat
 ```
 
-> "A teammate adds discount codes and a better search. 180 lines. It compiles,
+> "A teammate adds discount codes and a better search. Just under 200 lines. It compiles,
 > and every existing test still passes — so nothing here would stop it."
 
 Open `DiscountService.java` and scroll it once. Do not explain the bugs yet.
