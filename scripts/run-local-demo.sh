@@ -19,6 +19,10 @@ docker compose up -d
 
 echo "==> Provisioning analysis token"
 SONAR_TOKEN="$(./scripts/provision-token.sh)"
+export SONAR_TOKEN
+
+echo "==> Configuring the quality gate"
+./scripts/setup-quality-gate.sh
 
 echo "==> Building, testing and analysing"
 set +e

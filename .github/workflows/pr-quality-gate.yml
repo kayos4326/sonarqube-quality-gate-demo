@@ -47,6 +47,10 @@ jobs:
       - name: Provision analysis token
         run: echo "SONAR_TOKEN=$(./scripts/provision-token.sh)" >> "$GITHUB_ENV"
 
+      # The server is new on every run, so the gate has to be created each time.
+      - name: Configure the quality gate
+        run: ./scripts/setup-quality-gate.sh
+
       - name: Build, test and analyse
         run: |
           ./mvnw -B verify sonar:sonar \

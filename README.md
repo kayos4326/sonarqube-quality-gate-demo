@@ -34,8 +34,8 @@ passwords) with a real CI pipeline attached. It exists to be **demonstrated**:
 
 | Branch | State | Quality gate |
 | --- | --- | --- |
-| `main` | Clean code, 97% line coverage | **Passes** — merge allowed |
-| `feature/discount-codes` | A realistic bad pull request | **Fails** — merge blocked |
+| `main` | Clean baseline, 97% line coverage | **Passes**, exit code 0 — merge allowed |
+| `feature/discount-codes` | A realistic bad pull request | **Fails**, exit code 1 — merge blocked |
 
 Opening `feature/discount-codes` as a pull request against `main` reproduces the
 whole story end to end.
@@ -99,16 +99,29 @@ points.
 Every issue below is something a tired reviewer plausibly misses in a 300-line
 diff.
 
-| Planted in `DiscountService` / `EventRepository` | SonarQube finds | Rule |
+| Planted in `DiscountService` / `EventRepository` | SonarQube reports | Rule |
 | --- | --- | --- |
-| SQL built by string concatenation | Vulnerability (Blocker) | `java:S3649` |
-| Hardcoded credential in source | Vulnerability | `java:S2068` |
-| MD5 used to hash a password | Security hotspot | `java:S4790` |
-| `Connection` never closed | Bug — resource leak | `java:S2095` |
-| Dereference of a value that can be null | Bug | `java:S2259` |
-| Method with cognitive complexity 22 | Code smell | `java:S3776` |
-| Two duplicated blocks | Duplication on new code | gate condition |
-| No tests for any of it | Coverage on new code ≈ 0% | gate condition |
+| `Connection` and `Statement` never closed (x4) | **Blocker** — resource leak | `java:S2095` |
+| SQL built by string concatenation (x3) | Injection risk | `java:S2077` |
+| Hardcoded partner credential | Hardcoded secret | `java:S2068` |
+| MD5 used to fingerprint a code | Weak hash algorithm | `java:S4790` |
+| Pricing method with cognitive complexity 34 | Critical code smell | `java:S3776` |
+| Dereference of a nullable value | Possible `NullPointerException` | `java:S2259` |
+| Two near-identical audit methods | Duplication 4.0% (limit 3%) | gate condition |
+| No tests for any of it | Coverage 56.3% (needs 80%) | gate condition |
+
+Twelve issues in total, and **eight of the gate's nine conditions fail**:
+
+```
+ERROR  reliability_rating            actual=5 (E)    must be A
+ERROR  security_rating               actual=4 (D)    must be A
+ERROR  blocker_violations            actual=4        must be 0
+ERROR  coverage                      actual=56.3%    must be >= 80%
+ERROR  duplicated_lines_density      actual=4.0%     must be <= 3%
+ERROR  new_violations                actual=4        must be 0
+ERROR  new_coverage                  actual=33.9%    must be >= 80%
+ERROR  new_duplicated_lines_density  actual=10.1%    must be <= 3%
+```
 
 The **exploit is real**, not theoretical — the bad branch's `Main` demonstrates
 the injected query dumping every event row, including ones the search should
@@ -148,13 +161,45 @@ Without that, a red check is only a suggestion.
 
 ---
 
+## About the quality gate
+
+`scripts/setup-quality-gate.sh` creates a gate named **Campus Event Booking**
+and attaches it to the project. SonarQube seeds every new gate with its four
+standard *clean as you code* conditions, which judge **new code** only; the
+script adds five more that judge **all** code:
+
+| Condition | Fails when | Scope |
+| --- | --- | --- |
+| `new_violations` | any new issue | new code |
+| `new_coverage` | below 80% | new code |
+| `new_duplicated_lines_density` | above 3% | new code |
+| `new_security_hotspots_reviewed` | below 100% | new code |
+| `security_rating` | worse than A | all code |
+| `reliability_rating` | worse than A | all code |
+| `blocker_violations` | above 0 | all code |
+| `coverage` | below 80% | all code |
+| `duplicated_lines_density` | above 3% | all code |
+
+**Why add the all-code conditions at all?** Because new-code conditions alone
+would make this demo unreliable. "New code" is worked out from **commit dates**
+relative to a baseline analysis — so on a freshly cloned repository, where every
+commit predates the first scan, there is literally no new code and the gate
+passes with *zero conditions evaluated*. That is not a bug; it is what makes
+SonarQube adoptable on a legacy codebase. It is just useless for a demo that has
+to fail on demand.
+
+A real team on SonarQube Cloud gets the new-code behaviour properly, because
+each pull request is analysed against its merge base rather than a date.
+
+---
+
 ## Honest limitations
 
 - **SonarQube Community Build analyses one branch only.** True pull-request
   analysis (decorating the PR, scoping "new code" to just the diff) needs
-  Developer Edition or SonarQube Cloud. Our self-contained workflow therefore
-  analyses the branch as a whole project; on a project's first analysis
-  SonarQube treats all code as new code, which is enough to make the gate fire.
+  Developer Edition or SonarQube Cloud. Our workflow therefore analyses whatever
+  branch is checked out as a single project, and leans on the all-code gate
+  conditions described above.
 - **A quality gate is not a security audit.** Static analysis finds known bad
   patterns; it does not understand your business logic, and it will not find a
   flaw in how you decided to price a booking.

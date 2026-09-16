@@ -61,12 +61,13 @@
   <text x="836" y="218" font-size="12.5" fill="#1f2933">Security hotspots · Code smells</text>
   <text x="836" y="238" font-size="12.5" fill="#1f2933">Duplication · Coverage</text>
 
-  <line x1="836" y1="256" x2="1068" y2="256" stroke="#dbeafe" stroke-width="1"/>
-  <text x="836" y="280" font-size="12" font-weight="600" fill="#52606d">QUALITY GATE on new code</text>
-  <text x="836" y="302" font-size="12.5" fill="#1f2933">0 new issues</text>
-  <text x="836" y="322" font-size="12.5" fill="#1f2933">coverage &#8805; 80%</text>
-  <text x="836" y="342" font-size="12.5" fill="#1f2933">duplication &#8804; 3%</text>
-  <text x="836" y="362" font-size="12.5" fill="#1f2933">100% of hotspots reviewed</text>
+  <line x1="836" y1="254" x2="1068" y2="254" stroke="#dbeafe" stroke-width="1"/>
+  <text x="836" y="276" font-size="12" font-weight="600" fill="#52606d">QUALITY GATE · on new code</text>
+  <text x="836" y="296" font-size="12.5" fill="#1f2933">0 new issues · coverage &#8805; 80%</text>
+  <text x="836" y="314" font-size="12.5" fill="#1f2933">duplication &#8804; 3% · hotspots reviewed</text>
+  <text x="836" y="340" font-size="12" font-weight="600" fill="#52606d">QUALITY GATE · on all code</text>
+  <text x="836" y="360" font-size="12.5" fill="#1f2933">security and reliability rated A</text>
+  <text x="836" y="378" font-size="12.5" fill="#1f2933">0 blockers · coverage &#8805; 80%</text>
 
   <!-- Feedback path -->
   <path d="M 952 396 L 952 448 L 336 448 L 336 300" stroke="#52606d" stroke-width="2" fill="none" marker-end="url(#arw)"/>
