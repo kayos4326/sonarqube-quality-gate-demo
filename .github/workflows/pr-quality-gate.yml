@@ -1,0 +1,67 @@
+# Self-contained quality gate: boots a throwaway SonarQube inside the runner,
+# so the demo works on a fresh clone with no accounts and no repository secrets.
+#
+# The last step runs with -Dsonar.qualitygate.wait=true, so a failing gate fails
+# the job. Make this check required in branch protection and a pull request that
+# breaks the gate cannot be merged.
+name: PR quality gate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  quality-gate:
+    name: Build, test and scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # SonarQube uses history to attribute issues to the right author.
+          fetch-depth: 0
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      # Elasticsearch, which SonarQube embeds, will not start below this value.
+      - name: Raise vm.max_map_count
+        run: sudo sysctl -w vm.max_map_count=524288
+
+      - name: Start SonarQube
+        run: |
+          docker run -d --name sonarqube \
+            -p 9000:9000 \
+            -e SONAR_ES_BOOTSTRAP_CHECKS_DISABLE=true \
+            sonarqube:26.9.0.129388-community
+
+      - name: Wait for SonarQube
+        run: ./scripts/wait-for-sonarqube.sh
+
+      - name: Provision analysis token
+        run: echo "SONAR_TOKEN=$(./scripts/provision-token.sh)" >> "$GITHUB_ENV"
+
+      - name: Build, test and analyse
+        run: |
+          ./mvnw -B verify sonar:sonar \
+            -Dsonar.host.url=http://localhost:9000 \
+            -Dsonar.token="$SONAR_TOKEN" \
+            -Dsonar.qualitygate.wait=true
+
+      - name: Explain a failing gate
+        if: failure()
+        run: |
+          echo "### Quality gate failed" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "SonarQube rejected this branch. Open the job log above for the list of issues." >> "$GITHUB_STEP_SUMMARY"
+          echo "This is the check that blocks the merge." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Collect SonarQube logs
+        if: failure()
+        run: docker logs sonarqube --tail 100 || true

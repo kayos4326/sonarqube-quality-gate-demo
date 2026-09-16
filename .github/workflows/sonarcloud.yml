@@ -1,0 +1,42 @@
+# How this looks in a real project: analysis is pushed to a hosted SonarQube
+# (SonarQube Cloud, formerly SonarCloud) which comments the findings directly on
+# the pull request.
+#
+# Requires two things before it will run:
+#   1. A project created at https://sonarcloud.io
+#   2. A repository secret named SONAR_TOKEN
+# Then fill in the organisation and project key below.
+name: SonarQube Cloud
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  analyse:
+    name: Analyse on SonarQube Cloud
+    runs-on: ubuntu-latest
+    # Remove this line once SONAR_TOKEN exists, otherwise the job is skipped.
+    if: ${{ false }}
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      - name: Build, test and analyse
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        run: |
+          ./mvnw -B verify sonar:sonar \
+            -Dsonar.host.url=https://sonarcloud.io \
+            -Dsonar.organization=REPLACE_WITH_YOUR_ORG \
+            -Dsonar.projectKey=REPLACE_WITH_YOUR_PROJECT_KEY \
+            -Dsonar.qualitygate.wait=true

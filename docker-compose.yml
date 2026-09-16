@@ -1,0 +1,24 @@
+# Local SonarQube server for the demo. Data lives in named volumes so a restart
+# keeps previous analyses; `docker compose down -v` gives you a clean slate.
+services:
+  sonarqube:
+    image: sonarqube:26.9.0.129388-community
+    container_name: sonarqube-demo
+    ports:
+      - "9000:9000"
+    environment:
+      # Elasticsearch refuses to start on a default Docker host without this.
+      SONAR_ES_BOOTSTRAP_CHECKS_DISABLE: "true"
+    volumes:
+      - sonarqube_data:/opt/sonarqube/data
+      - sonarqube_logs:/opt/sonarqube/logs
+      - sonarqube_extensions:/opt/sonarqube/extensions
+    ulimits:
+      nofile:
+        soft: 65536
+        hard: 65536
+
+volumes:
+  sonarqube_data:
+  sonarqube_logs:
+  sonarqube_extensions:
