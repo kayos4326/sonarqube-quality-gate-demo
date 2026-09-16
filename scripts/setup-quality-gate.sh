@@ -10,11 +10,21 @@ HOST_URL="${SONAR_HOST_URL:-http://localhost:9000}"
 TOKEN="${SONAR_TOKEN:?SONAR_TOKEN must be set}"
 GATE_NAME="${SONAR_GATE_NAME:-Campus Event Booking}"
 PROJECT_KEY="${SONAR_PROJECT_KEY:-campus-event-booking}"
+PROJECT_NAME="${SONAR_PROJECT_NAME:-Campus Event Booking}"
 
 api() {
   local action="$1"; shift
   curl -fsS -u "${TOKEN}:" -X POST "${HOST_URL}/api/qualitygates/${action}" "$@"
 }
+
+# A gate can only be attached to a project that already exists, and on a fresh
+# server the project is not created until the first analysis. Create it up front
+# so the ordering does not matter. Harmless if it is already there.
+curl -fsS -u "${TOKEN}:" -X POST "${HOST_URL}/api/projects/create" \
+     --data-urlencode "project=${PROJECT_KEY}" \
+     --data-urlencode "name=${PROJECT_NAME}" >/dev/null 2>&1 \
+  && echo "Created project '${PROJECT_KEY}'." \
+  || echo "Project '${PROJECT_KEY}' already exists."
 
 # Start from a known state.
 api destroy --data-urlencode "name=${GATE_NAME}" >/dev/null 2>&1 || true

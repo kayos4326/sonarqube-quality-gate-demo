@@ -76,7 +76,7 @@ Point at the last block of output:
 
 Show, in this order:
 
-1. **8 of 9 gate conditions failed** — the gate summary.
+1. **The gate summary** — five failed conditions, in red.
 2. **4 blockers**, all `java:S2095` — a `Connection` and `Statement` leaked on
    every redemption. A load test would find this in production; a reviewer
    rarely does.
@@ -85,8 +85,8 @@ Show, in this order:
 5. **`java:S3776`** — cognitive complexity 34 against a limit of 15.
 6. **Coverage 56.3%** against the 80% the gate requires.
 
-> "Seven rule violations plus two metric thresholds, in about twenty seconds,
-> with no human involved. The reviewer now gets to spend their attention on
+> "Seven rule violations plus the coverage and duplication thresholds, in about
+> twenty seconds, with no human involved. The reviewer now gets to spend their attention on
 > whether the discount logic is the right business rule — which is the part a
 > machine cannot check."
 

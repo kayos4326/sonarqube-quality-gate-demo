@@ -110,18 +110,21 @@ diff.
 | Two near-identical audit methods | Duplication 4.0% (limit 3%) | gate condition |
 | No tests for any of it | Coverage 56.3% (needs 80%) | gate condition |
 
-Twelve issues in total, and **eight of the gate's nine conditions fail**:
+Twelve issues in total, and **every all-code gate condition fails**:
 
 ```
-ERROR  reliability_rating            actual=5 (E)    must be A
-ERROR  security_rating               actual=4 (D)    must be A
-ERROR  blocker_violations            actual=4        must be 0
-ERROR  coverage                      actual=56.3%    must be >= 80%
-ERROR  duplicated_lines_density      actual=4.0%     must be <= 3%
-ERROR  new_violations                actual=4        must be 0
-ERROR  new_coverage                  actual=33.9%    must be >= 80%
-ERROR  new_duplicated_lines_density  actual=10.1%    must be <= 3%
+ERROR  reliability_rating        actual=5 (E)    must be A
+ERROR  security_rating           actual=4 (D)    must be A
+ERROR  blocker_violations        actual=4        must be 0
+ERROR  coverage                  actual=56.3%    must be >= 80%
+ERROR  duplicated_lines_density  actual=4.0%     must be <= 3%
+OK     new_violations            actual=0        must be 0
 ```
+
+That last line is not a mistake, and it is worth understanding before you
+present: on a freshly cloned repository the new-code conditions find nothing to
+judge. The section on the quality gate below explains why, and it is the single
+most interesting thing we learned building this.
 
 The **exploit is real**, not theoretical — the bad branch's `Main` demonstrates
 the injected query dumping every event row, including ones the search should
