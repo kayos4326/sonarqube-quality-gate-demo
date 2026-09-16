@@ -7,6 +7,8 @@ import java.util.List;
 /** Runs a short scenario so the project is demonstrably working software. */
 public final class Main {
 
+    private static final String DEMO_STUDENT_ID = "6612345";
+
     private Main() {
         // entry point only
     }
@@ -25,9 +27,9 @@ public final class Main {
 
             System.out.println();
             System.out.println("== Bookings ==");
-            System.out.println("  Alumni Career Talk -> " + bookings.book("6612345", 3));
-            System.out.println("  Hackathon Night    -> " + bookings.book("6612345", 2));
-            System.out.println("  Event 99           -> " + bookings.book("6612345", 99));
+            System.out.println("  Alumni Career Talk -> " + bookings.book(DEMO_STUDENT_ID, 3));
+            System.out.println("  Hackathon Night    -> " + bookings.book(DEMO_STUDENT_ID, 2));
+            System.out.println("  Event 99           -> " + bookings.book(DEMO_STUDENT_ID, 99));
             System.out.println("  Blank student id   -> " + bookings.book("  ", 3));
         }
     }

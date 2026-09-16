@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 760" width="1040" height="760" font-family="Inter, Helvetica Neue, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="s-arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#52606d"/>
+    </marker>
+    <marker id="s-arwRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#b91c1c"/>
+    </marker>
+  </defs>
+
+  <rect width="1040" height="760" fill="#ffffff"/>
+
+  <text x="40" y="44" font-size="21" font-weight="600" fill="#1f2933">A pull request that gets blocked</text>
+  <text x="40" y="68" font-size="14" fill="#52606d">What happens to feature/discount-codes, from push to blocked merge.</text>
+
+  <!-- Lifelines -->
+  <g>
+    <rect x="46" y="96" width="140" height="44" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="116" y="124" font-size="13.5" font-weight="600" fill="#1f2933" text-anchor="middle">Developer</text>
+    <line x1="116" y1="140" x2="116" y2="676" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 5"/>
+
+    <rect x="296" y="96" width="140" height="44" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="366" y="124" font-size="13.5" font-weight="600" fill="#1f2933" text-anchor="middle">GitHub</text>
+    <line x1="366" y1="140" x2="366" y2="676" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 5"/>
+
+    <rect x="546" y="96" width="150" height="44" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="621" y="124" font-size="13.5" font-weight="600" fill="#1f2933" text-anchor="middle">CI runner</text>
+    <line x1="621" y1="140" x2="621" y2="676" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 5"/>
+
+    <rect x="806" y="96" width="160" height="44" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+    <text x="886" y="124" font-size="13.5" font-weight="600" fill="#1d4ed8" text-anchor="middle">SonarQube</text>
+    <line x1="886" y1="140" x2="886" y2="676" stroke="#bfdbfe" stroke-width="1.5" stroke-dasharray="5 5"/>
+  </g>
+
+  <!-- 1 -->
+  <path d="M 116 186 L 358 186" stroke="#52606d" stroke-width="2" fill="none" marker-end="url(#s-arw)"/>
+  <text x="130" y="178" font-size="12.5" fill="#1f2933">1 · open pull request</text>
+
+  <!-- 2 -->
+  <path d="M 366 232 L 613 232" stroke="#52606d" stroke-width="2" fill="none" marker-end="url(#s-arw)"/>
+  <text x="380" y="224" font-size="12.5" fill="#1f2933">2 · trigger the workflow</text>
+
+  <!-- 3 self -->
+  <path d="M 621 268 L 705 268 L 705 306 L 629 306" stroke="#52606d" stroke-width="2" fill="none" marker-end="url(#s-arw)"/>
+  <text x="716" y="274" font-size="12.5" fill="#1f2933">3 · mvn verify</text>
+  <text x="716" y="293" font-size="11.5" fill="#7b8794">compile, unit tests, JaCoCo</text>
+  <text x="716" y="311" font-size="11.5" fill="#15803d">tests pass — so the build continues</text>
+
+  <!-- 4 -->
+  <path d="M 621 352 L 878 352" stroke="#52606d" stroke-width="2" fill="none" marker-end="url(#s-arw)"/>
+  <text x="634" y="344" font-size="12.5" fill="#1f2933">4 · sonar:sonar — upload source and coverage</text>
+
+  <!-- 5 self -->
+  <path d="M 886 388 L 960 388 L 960 424 L 894 424" stroke="#2563eb" stroke-width="2" fill="none" marker-end="url(#s-arw)"/>
+  <text x="640" y="400" font-size="12.5" fill="#1d4ed8" text-anchor="start">5 · apply rules, evaluate the gate</text>
+
+  <!-- findings note -->
+  <rect x="330" y="440" width="430" height="122" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+  <text x="350" y="464" font-size="12.5" font-weight="600" fill="#7f1d1d">What it found on the new code</text>
+  <text x="350" y="486" font-size="12" fill="#991b1b">SQL built by concatenation — injection (java:S3649)</text>
+  <text x="350" y="505" font-size="12" fill="#991b1b">Hardcoded credential (java:S2068) · MD5 hash (java:S4790)</text>
+  <text x="350" y="524" font-size="12" fill="#991b1b">Unclosed Connection (java:S2095) · possible NPE (java:S2259)</text>
+  <text x="350" y="543" font-size="12" fill="#991b1b">Coverage 70.9% — below the 80% the gate requires</text>
+
+  <!-- 6 return -->
+  <path d="M 878 596 L 629 596" stroke="#b91c1c" stroke-width="2" fill="none" stroke-dasharray="7 4" marker-end="url(#s-arwRed)"/>
+  <text x="640" y="588" font-size="12.5" font-weight="600" fill="#b91c1c">6 · quality gate: FAILED</text>
+
+  <!-- 7 -->
+  <path d="M 613 634 L 374 634" stroke="#b91c1c" stroke-width="2" fill="none" marker-end="url(#s-arwRed)"/>
+  <text x="386" y="626" font-size="12.5" fill="#b91c1c">7 · check run reports failure</text>
+
+  <!-- 8 -->
+  <path d="M 358 672 L 124 672" stroke="#b91c1c" stroke-width="2" fill="none" marker-end="url(#s-arwRed)"/>
+  <text x="136" y="664" font-size="12.5" fill="#b91c1c">8 · merge button disabled</text>
+
+  <!-- closing note -->
+  <rect x="40" y="700" width="960" height="44" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="60" y="728" font-size="12.5" fill="#52606d">Nothing here waited on a human. The author fixes the findings and pushes again, and the loop repeats until the gate is green.</text>
+</svg>

@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 690" width="1120" height="690" font-family="Inter, Helvetica Neue, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#52606d"/>
+    </marker>
+    <marker id="arwRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#b91c1c"/>
+    </marker>
+  </defs>
+
+  <rect width="1120" height="690" fill="#ffffff"/>
+
+  <text x="40" y="44" font-size="21" font-weight="600" fill="#1f2933">SonarQube as an automated gate in the CI/CD pipeline</text>
+  <text x="40" y="68" font-size="14" fill="#52606d">Every pull request is scanned before a human is asked to review it.</text>
+
+  <!-- Developer -->
+  <rect x="34" y="176" width="152" height="96" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <circle cx="110" cy="210" r="13" fill="#52606d"/>
+  <path d="M 90 243 a 20 20 0 0 1 40 0 z" fill="#52606d"/>
+  <text x="110" y="264" font-size="14" font-weight="600" fill="#1f2933" text-anchor="middle">Developer</text>
+
+  <path d="M 192 224 L 240 224" stroke="#52606d" stroke-width="2" fill="none" marker-end="url(#arw)"/>
+  <text x="216" y="214" font-size="12" fill="#52606d" text-anchor="middle">push</text>
+
+  <!-- GitHub -->
+  <rect x="248" y="160" width="176" height="128" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="336" y="190" font-size="15" font-weight="600" fill="#1f2933" text-anchor="middle">GitHub</text>
+  <line x1="266" y1="202" x2="406" y2="202" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="336" y="224" font-size="13" fill="#52606d" text-anchor="middle">Pull request #42</text>
+  <text x="336" y="246" font-size="12" fill="#7b8794" text-anchor="middle">feature/discount-codes</text>
+  <text x="336" y="266" font-size="12" fill="#7b8794" text-anchor="middle">into main</text>
+
+  <path d="M 430 224 L 478 224" stroke="#52606d" stroke-width="2" fill="none" marker-end="url(#arw)"/>
+  <text x="454" y="214" font-size="12" fill="#52606d" text-anchor="middle">triggers</text>
+
+  <!-- CI runner -->
+  <rect x="486" y="112" width="266" height="272" rx="12" fill="#ffffff" stroke="#9aa5b1" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="619" y="140" font-size="14" font-weight="600" fill="#1f2933" text-anchor="middle">GitHub Actions runner</text>
+
+  <rect x="508" y="158" width="222" height="60" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="524" y="182" font-size="13" font-weight="600" fill="#1f2933">1 · mvn verify</text>
+  <text x="524" y="202" font-size="12" fill="#52606d">compile and run unit tests</text>
+
+  <rect x="508" y="228" width="222" height="60" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="524" y="252" font-size="13" font-weight="600" fill="#1f2933">2 · JaCoCo</text>
+  <text x="524" y="272" font-size="12" fill="#52606d">write the coverage report</text>
+
+  <rect x="508" y="298" width="222" height="60" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="524" y="322" font-size="13" font-weight="600" fill="#1d4ed8">3 · sonar-scanner</text>
+  <text x="524" y="342" font-size="12" fill="#52606d">upload source and metrics</text>
+
+  <path d="M 758 248 L 808 248" stroke="#52606d" stroke-width="2" fill="none" marker-end="url(#arw)"/>
+
+  <!-- SonarQube -->
+  <rect x="816" y="112" width="272" height="272" rx="12" fill="#f8fafc" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="952" y="140" font-size="15" font-weight="600" fill="#1d4ed8" text-anchor="middle">SonarQube Server</text>
+  <line x1="836" y1="152" x2="1068" y2="152" stroke="#dbeafe" stroke-width="1"/>
+
+  <text x="836" y="176" font-size="12" font-weight="600" fill="#52606d">ANALYSIS · ~600 Java rules</text>
+  <text x="836" y="198" font-size="12.5" fill="#1f2933">Bugs · Vulnerabilities</text>
+  <text x="836" y="218" font-size="12.5" fill="#1f2933">Security hotspots · Code smells</text>
+  <text x="836" y="238" font-size="12.5" fill="#1f2933">Duplication · Coverage</text>
+
+  <line x1="836" y1="256" x2="1068" y2="256" stroke="#dbeafe" stroke-width="1"/>
+  <text x="836" y="280" font-size="12" font-weight="600" fill="#52606d">QUALITY GATE on new code</text>
+  <text x="836" y="302" font-size="12.5" fill="#1f2933">0 new issues</text>
+  <text x="836" y="322" font-size="12.5" fill="#1f2933">coverage &#8805; 80%</text>
+  <text x="836" y="342" font-size="12.5" fill="#1f2933">duplication &#8804; 3%</text>
+  <text x="836" y="362" font-size="12.5" fill="#1f2933">100% of hotspots reviewed</text>
+
+  <!-- Feedback path -->
+  <path d="M 952 396 L 952 448 L 336 448 L 336 300" stroke="#52606d" stroke-width="2" fill="none" marker-end="url(#arw)"/>
+  <text x="644" y="440" font-size="12.5" fill="#52606d" text-anchor="middle">gate result is posted back as a required status check</text>
+
+  <!-- Outcomes -->
+  <text x="40" y="518" font-size="13" font-weight="600" fill="#52606d">BRANCH PROTECTION THEN DECIDES</text>
+
+  <rect x="34" y="536" width="500" height="64" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+  <circle cx="66" cy="568" r="11" fill="#15803d"/>
+  <path d="M 60 568 l 4.5 4.5 l 8 -9" stroke="#ffffff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="90" y="564" font-size="14" font-weight="600" fill="#14532d">Gate passed</text>
+  <text x="90" y="584" font-size="12.5" fill="#166534">Merge button enabled — a human reviews design and intent.</text>
+
+  <rect x="34" y="612" width="500" height="64" rx="10" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+  <circle cx="66" cy="644" r="11" fill="#b91c1c"/>
+  <path d="M 61 639 l 10 10 M 71 639 l -10 10" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+  <text x="90" y="640" font-size="14" font-weight="600" fill="#7f1d1d">Gate failed</text>
+  <text x="90" y="660" font-size="12.5" fill="#991b1b">Merge blocked — the bad code never reaches main, let alone production.</text>
+
+  <path d="M 556 568 L 596 568" stroke="#52606d" stroke-width="2" fill="none" marker-end="url(#arw)"/>
+  <text x="608" y="573" font-size="13" fill="#1f2933">deploy to production</text>
+
+  <path d="M 556 644 L 596 644" stroke="#b91c1c" stroke-width="2" fill="none" marker-end="url(#arwRed)"/>
+  <text x="608" y="649" font-size="13" fill="#7f1d1d">author fixes and pushes again</text>
+</svg>

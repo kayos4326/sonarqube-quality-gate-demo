@@ -9,13 +9,20 @@ import java.sql.Statement;
 public final class Database {
 
     private static final String URL = "jdbc:h2:mem:campus;DB_CLOSE_DELAY=-1";
+    private static final String USER = "campus_app";
+
+    /**
+     * The database lives in memory for the lifetime of this JVM, so its
+     * credentials are generated per run. Nothing to leak, nothing to hardcode.
+     */
+    private static final String SECRET = java.util.UUID.randomUUID().toString();
 
     private Database() {
         // utility class
     }
 
     public static Connection open() throws SQLException {
-        return DriverManager.getConnection(URL, "sa", "");
+        return DriverManager.getConnection(URL, USER, SECRET);
     }
 
     public static void initialise(Connection connection) throws SQLException {
